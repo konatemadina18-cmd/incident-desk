@@ -1,0 +1,220 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Awa Madina Konaté · CV et Portfolio{% endblock %}
+
+{% block content %}
+
+<section class="cv-hero">
+    <div class="cv-hero-content reveal is-visible">
+        <p class="eyebrow">PORTFOLIO PROFESSIONNEL · ABIDJAN, CÔTE D'IVOIRE</p>
+        <h1>Awa Madina<br>Konaté<span class="heading-dot">.</span></h1>
+        <h2>Étudiante en systèmes informatiques et logiciels</h2>
+        <p class="cv-intro">
+            Passionnée par les technologies informatiques, le développement
+            logiciel et l'intelligence artificielle, je souhaite approfondir
+            mes compétences techniques et participer à des projets innovants.
+        </p>
+        <div class="cv-actions">
+            <a class="button-primary" href="#experiences">Découvrir mon parcours</a>
+            <a class="cv-secondary" href="mailto:konatemadina18@gmail.com">Me contacter</a>
+        </div>
+    </div>
+
+    <aside class="cv-profile-card reveal is-visible">
+        <div class="cv-photo-frame">
+            <img class="cv-photo" src="{% static 'images/photo-cv.jpeg' %}" alt="Portrait d'Awa Madina Konaté">
+        </div>
+        <p class="eyebrow">PROFIL</p>
+        <h2>Développement &amp; innovation</h2>
+        <p class="muted">
+            Curieuse, rigoureuse et motivée, je développe progressivement
+            mon expérience à travers mes études, mes stages et mes projets.
+        </p>
+        <div class="cv-contact">
+            <p><strong>Email</strong><br>
+                <a href="mailto:konatemadina18@gmail.com">konatemadina18@gmail.com</a>
+            </p>
+            <p><strong>Téléphone</strong><br>
+                <a href="tel:+2250700967081">+225 07 00 96 70 81</a>
+            </p>
+            <p><strong>Localisation</strong><br>Abidjan, Côte d'Ivoire</p>
+        </div>
+    </aside>
+</section>
+
+<section class="cv-section reveal" id="formation">
+    <div class="cv-section-heading">
+        <p class="eyebrow">01 · PARCOURS ACADÉMIQUE</p>
+        <h2>Formation</h2>
+    </div>
+
+    <div class="cv-timeline">
+        <article class="cv-item">
+            <span class="cv-date">09/2026 – En cours</span>
+            <div>
+                <h3>Licence 3 – Systèmes informatiques et logiciels</h3>
+                <p>Université Jésuite d'Abidjan · CERAP</p>
+                <span class="muted">Côte d'Ivoire</span>
+            </div>
+        </article>
+
+        <article class="cv-item">
+            <span class="cv-date">09/2025 – 05/2026</span>
+            <div>
+                <h3>Licence 2 – Systèmes informatiques et logiciels</h3>
+                <p>Université Jésuite d'Abidjan</p>
+                <span class="muted">Côte d'Ivoire</span>
+            </div>
+        </article>
+
+        <article class="cv-item">
+            <span class="cv-date">09/2024 – 04/2025</span>
+            <div>
+                <h3>Licence 1 – Systèmes informatiques et logiciels</h3>
+                <p>CERAP · Université Jésuite d'Abidjan</p>
+                <span class="muted">Côte d'Ivoire</span>
+            </div>
+        </article>
+
+        <article class="cv-item">
+            <span class="cv-date">09/2023 – 07/2024</span>
+            <div>
+                <h3>Baccalauréat série D</h3>
+                <p>Collège Notre-Dame du Plateau d'Abidjan</p>
+                <span class="muted">Côte d'Ivoire</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="cv-section reveal" id="experiences">
+    <div class="cv-section-heading">
+        <p class="eyebrow">02 · EXPÉRIENCE PROFESSIONNELLE</p>
+        <h2>Expériences</h2>
+    </div>
+
+    <div class="cv-cards">
+        <article class="card cv-experience">
+            <span class="cv-date">Juin 2026 – Août 2026</span>
+            <h3>Stagiaire · NOVASYS</h3>
+            <p class="muted">Abidjan, Côte d'Ivoire</p>
+            <ul>
+                <li>Participation aux activités informatiques et aux projets de l'entreprise.</li>
+                <li>Développement d'une application web de gestion des stages.</li>
+                <li>Mise en pratique des outils et technologies dans un environnement professionnel.</li>
+            </ul>
+        </article>
+
+        <article class="card cv-experience">
+            <span class="cv-date">Mai 2025 – Juin 2025</span>
+            <h3>Stagiaire · NOVASYS</h3>
+            <p class="muted">Abidjan, Côte d'Ivoire</p>
+            <ul>
+                <li>Développement d'un site web.</li>
+                <li>Participation aux déploiements internes et assistance technique.</li>
+                <li>Découverte des datacenters et des concepts fondamentaux des réseaux.</li>
+                <li>Participation aux réunions de suivi avec l'équipe technique.</li>
+            </ul>
+        </article>
+    </div>
+</section>
+
+<section class="cv-section reveal" id="competences">
+    <div class="cv-section-heading">
+        <p class="eyebrow">03 · SAVOIR-FAIRE</p>
+        <h2>Compétences informatiques</h2>
+    </div>
+
+    <div class="cv-skills-grid">
+        <article class="card cv-skill-card">
+            <h3>Langages de programmation</h3>
+            <div class="cv-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                <span>Java</span><span>Python</span>
+            </div>
+        </article>
+
+        <article class="card cv-skill-card">
+            <h3>Outils et technologies</h3>
+            <div class="cv-tags">
+                <span>SQL Server</span><span>GitHub</span><span>Oracle</span>
+                <span>VirtualBox</span><span>Cursor</span><span>Android Studio</span>
+            </div>
+        </article>
+
+        <article class="card cv-skill-card">
+            <h3>Domaines d'intérêt</h3>
+            <div class="cv-tags">
+                <span>Développement web</span><span>Cybersécurité</span>
+                <span>Data Science</span><span>Intelligence artificielle</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="cv-section reveal" id="projets">
+    <div class="cv-section-heading">
+        <p class="eyebrow">04 · RÉALISATIONS</p>
+        <h2>Projets académiques</h2>
+    </div>
+
+    <div class="cv-project-grid">
+        <article class="card cv-project">
+            <span class="cv-project-number">01</span>
+            <h3>NovaSanté</h3>
+            <p>Application web conçue pour accompagner les personnes en situation de dépression.</p>
+            <span class="cv-project-type">Projet personnel</span>
+        </article>
+
+        <article class="card cv-project">
+            <span class="cv-project-number">02</span>
+            <h3>StageLink</h3>
+            <p>Application web de gestion des candidatures de stages.</p>
+            <span class="cv-project-type">Projet personnel</span>
+        </article>
+
+        <article class="card cv-project">
+            <span class="cv-project-number">03</span>
+            <h3>AgriConnect</h3>
+            <p>Marketplace digitale destinée aux petits producteurs de la région de Bouaké.</p>
+            <span class="cv-project-type">Projet académique</span>
+        </article>
+
+        <article class="card cv-project">
+            <span class="cv-project-number">04</span>
+            <h3>EduManager</h3>
+            <p>Système de gestion et de suivi des apprenants pour les centres de formation.</p>
+            <span class="cv-project-type">Projet académique</span>
+        </article>
+    </div>
+</section>
+
+<section class="cv-bottom-grid reveal">
+    <article class="card cv-bottom-card">
+        <p class="eyebrow">05 · CERTIFICATION</p>
+        <h2>Certification ICDL</h2>
+        <p>
+            Certification ICDL en Word, Excel et PowerPoint,
+            attestant de la maîtrise des compétences informatiques de base.
+        </p>
+    </article>
+
+    <article class="card cv-bottom-card">
+        <p class="eyebrow">06 · LANGUES</p>
+        <h2>Communication</h2>
+        <p>Français</p>
+        <p>Anglais</p>
+        <span class="muted small">Niveaux linguistiques à préciser.</span>
+    </article>
+</section>
+
+<section class="cv-contact-banner reveal">
+    <p class="eyebrow">ÉCHANGEONS</p>
+    <h2>Un projet ou une opportunité ?</h2>
+    <p>Je serais ravie d'échanger avec vous autour de projets informatiques et d'opportunités professionnelles.</p>
+    <a class="button-primary" href="mailto:konatemadina18@gmail.com">Envoyer un e-mail</a>
+</section>
+
+{% endblock %}

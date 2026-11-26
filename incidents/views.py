@@ -1,14 +1,23 @@
+
 from django.contrib import messages
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.urls import reverse
-from django.views.generic import CreateView, DetailView, ListView
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.conf import settings
+from django.urls import reverse, reverse_lazy
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView
+
 from .forms import IncidentForm
 from .models import Incident
 
+
 class OwnedIncidentsMixin(LoginRequiredMixin):
     def get_queryset(self):
-        # This filter is required on detail views as well as the list.
-        return Incident.objects.filter(created_by=self.request.user)
+        queryset = Incident.objects.select_related("created_by")
+
+        if self.request.user.is_staff:
+            return queryset
+
+        return queryset.filter(created_by=self.request.user)
+
 
 class IncidentListView(OwnedIncidentsMixin, ListView):
     model = Incident
@@ -16,10 +25,12 @@ class IncidentListView(OwnedIncidentsMixin, ListView):
     context_object_name = "incidents"
     paginate_by = 10
 
+
 class IncidentDetailView(OwnedIncidentsMixin, DetailView):
     model = Incident
     template_name = "incidents/detail.html"
     context_object_name = "incident"
+
 
 class IncidentCreateView(LoginRequiredMixin, CreateView):
     model = Incident
@@ -34,3 +45,38 @@ class IncidentCreateView(LoginRequiredMixin, CreateView):
 
     def get_success_url(self):
         return reverse("incidents:detail", kwargs={"pk": self.object.pk})
+
+
+class StaffRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
+    def test_func(self):
+        return self.request.user.is_staff
+
+
+class PortfolioAccessMixin(LoginRequiredMixin, UserPassesTestMixin):
+    """Restrict the CV on the server, including direct URL requests."""
+
+    def test_func(self):
+        user = self.request.user
+        return user.is_staff or (
+            bool(settings.PORTFOLIO_OWNER_USERNAME)
+            and (
+                user.get_username().casefold()
+                == settings.PORTFOLIO_OWNER_USERNAME.casefold()
+                or user.email.casefold()
+                == settings.PORTFOLIO_OWNER_USERNAME.casefold()
+            )
+        )
+
+
+class PortfolioView(PortfolioAccessMixin, TemplateView):
+    template_name = "portfolio/home.html"
+
+
+class IncidentDeleteView(StaffRequiredMixin, DeleteView):
+    model = Incident
+    template_name = "incidents/confirm_delete.html"
+    success_url = reverse_lazy("incidents:list")
+
+    def form_valid(self, form):
+        messages.success(self.request, "Incident deleted successfully.")
+        return super().form_valid(form)

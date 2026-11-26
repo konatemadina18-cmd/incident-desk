@@ -61,4 +61,8 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 128 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 128 * 1024
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
+# The portfolio is private by design.  Set this to the username of its owner
+# in the deployment environment; staff users retain access for administration.
+PORTFOLIO_OWNER_USERNAME = os.getenv("PORTFOLIO_OWNER_USERNAME", "").strip()
+
 TRAINING_MODE = False
